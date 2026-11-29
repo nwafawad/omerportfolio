@@ -3,7 +3,7 @@
 ## Direction: "Calm SOC console"
 A dark, precise interface that borrows from security-operations dashboards: hairline borders, status dots, monospace labels, a living network map. Restraint over spectacle. One accent colour (cyan) does nearly all the work.
 
-**Dark mode only.** There is no light theme or theme toggle; the page stays dark regardless of the visitor's system setting.
+**Dark by default, optional light theme.** Dark loads first for every visitor. The moon/sun button in the nav switches to a light theme whose colours come from Omer's photo (teal mural wall, mustard beanbags, terracotta tiles, cream floor). The choice is saved in localStorage. In light mode the terminal card stays a dark console to keep the security feel.
 
 ## Tokens
 | Token | Value |
@@ -17,6 +17,18 @@ A dark, precise interface that borrows from security-operations dashboards: hair
 | --accent | #22D3EE |
 | --accent-2 (status only) | #34D399 |
 | --warn | #F59E0B |
+
+### Light theme tokens (`:root[data-theme="light"]`)
+| Token | Value | From the photo |
+|---|---|---|
+| --bg | #FBF6EA | cream floor |
+| --surface / --surface-2 | #FFFFFF / #F5EDDA | |
+| --border | #E4D8BE | |
+| --text | #0E2A30 | deep teal ink |
+| --muted | #4A5E63 | |
+| --accent | #0E7377 | teal mural (5.2:1 on bg) |
+| --accent-2 | #B4441A | terracotta tiles |
+| --sun | #F2B200 | mustard beanbags (decoration only, never text) |
 
 ## Type
 - Inter 400/500/600/700: headings and body. Headings tracking -0.02em.

@@ -24,8 +24,52 @@
   --gutter: clamp(16px, 4vw, 32px);
   --section-y: clamp(80px, 12vw, 140px);
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --sun: #22D3EE;
   color-scheme: dark;
 }
+
+/* Light theme: palette pulled from Omer's photo (teal wall, mustard beanbags,
+   terracotta tiles, cream floor), kept in a SOC-console structure. */
+:root[data-theme="light"] {
+  --bg: #FBF6EA;
+  --surface: #FFFFFF;
+  --surface-2: #F5EDDA;
+  --border: #E4D8BE;
+  --text: #0E2A30;
+  --muted: #4A5E63;
+  --accent: #0E7377;
+  --accent-ink: #FFFFFF;
+  --accent-2: #B4441A;
+  --warn: #E0A100;
+  --sun: #F2B200;
+  --glow: rgba(14, 115, 119, .12);
+  --accent-a: rgba(14, 115, 119, .38);
+  --grid: rgba(14, 115, 119, .08);
+  --nav-bg: rgba(251, 246, 234, .82);
+  --shadow: 0 30px 60px -30px rgba(70, 52, 10, .28);
+  color-scheme: light;
+}
+/* Mustard warmth behind the hero and on the photo frame */
+:root[data-theme="light"] .hero__glow { background: radial-gradient(circle, rgba(242, 178, 0, .22), transparent 65%); }
+:root[data-theme="light"] .photo-frame {
+  background: conic-gradient(from var(--angle, 0deg), transparent 0 55%, var(--sun) 68%, var(--accent) 82%, transparent 92%), var(--border);
+  box-shadow: var(--shadow), 0 0 80px -20px rgba(242, 178, 0, .45);
+}
+:root[data-theme="light"] ::selection { background: var(--sun); color: var(--text); }
+:root[data-theme="light"] .stat:hover,
+:root[data-theme="light"] .cert:hover { border-color: rgba(242, 178, 0, .7); }
+:root[data-theme="light"] .scroll-progress span { background: linear-gradient(90deg, var(--accent), var(--sun)); }
+/* The terminal stays a dark console in both themes */
+:root[data-theme="light"] .terminal { background: #0E2A30; border-color: #0E2A30; }
+:root[data-theme="light"] .terminal__bar { background: #0A2025; border-color: #1C3D44; }
+:root[data-theme="light"] .terminal__bar span { color: #9FB8BC; }
+:root[data-theme="light"] .terminal__body { color: #E6F1F2; }
+:root[data-theme="light"] .terminal__body .p { color: #F2B200; }
+:root[data-theme="light"] .modal::backdrop { background: rgba(14, 42, 48, .45); }
+
+#themeToggle .i-sun { display: none; }
+:root[data-theme="light"] #themeToggle .i-sun { display: block; }
+:root[data-theme="light"] #themeToggle .i-moon { display: none; }
 
 /* ============ Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -234,7 +278,7 @@ svg.fill { fill: currentColor; stroke: none; }
 }
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .photo-frame picture, .photo-frame img { border-radius: 22px; }
-.photo-frame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% 25%; width: 100%; }
+.photo-frame img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; }
 .photo-badge {
   position: absolute; display: inline-flex; align-items: center; gap: 8px;
   font-size: .8rem; padding: 9px 14px; border-radius: 12px;

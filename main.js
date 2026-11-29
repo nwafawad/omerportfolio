@@ -9,6 +9,28 @@
   const hasGsap = typeof window.gsap !== 'undefined';
   const lateStart = root.classList.contains('ready'); // safety timeout already revealed content
 
+  /* ---------------- Theme toggle (dark default, light from photo palette) ---------------- */
+  const themeListeners = [];
+  const themeBtn = $('#themeToggle');
+  const themeMeta = $('meta[name="theme-color"]');
+  const applyTheme = (light) => {
+    if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#FBF6EA' : '#0A0F1A');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(light));
+      themeBtn.setAttribute('title', light ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    themeListeners.forEach((fn) => fn(light));
+  };
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const light = root.getAttribute('data-theme') !== 'light';
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* storage blocked */ }
+      applyTheme(light);
+    });
+    applyTheme(root.getAttribute('data-theme') === 'light');
+  }
+
   /* ---------------- Pause / resume ambient motion (WCAG 2.2.2) ---------------- */
   const motionListeners = [];
   let motionPaused = false;
@@ -165,7 +187,8 @@
       const m = hex.replace('#', '').match(/.{2}/g);
       return m ? m.map((x) => parseInt(x, 16)).join(',') : '34,211,238';
     };
-    const rgb = hexToRgb(accent());
+    let rgb = hexToRgb(accent());
+    themeListeners.push(() => { rgb = hexToRgb(accent()); if (motionPaused) start(); });
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
